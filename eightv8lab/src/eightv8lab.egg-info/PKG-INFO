@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: eightv8lab
+Version: 0.1.0
+Requires-Python: >=3.11
+Requires-Dist: ultralytics>=8.3.200
+Requires-Dist: numpy<3,>=1.23
+Requires-Dist: opencv-python>=4.10.0
+Requires-Dist: pandas>=2.2.2
+Requires-Dist: typer[all]>=0.12.3
+Requires-Dist: rich>=13.7.1
+Requires-Dist: supervision>=0.18.0
+Requires-Dist: motmetrics>=1.4.0
+Requires-Dist: SoccerNet>=0.1.53
+Provides-Extra: dev
+Requires-Dist: mypy>=1.10.0; extra == "dev"
+Requires-Dist: black>=24.4.2; extra == "dev"

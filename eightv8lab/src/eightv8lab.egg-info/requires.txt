@@ -1,0 +1,13 @@
+ultralytics>=8.3.200
+numpy<3,>=1.23
+opencv-python>=4.10.0
+pandas>=2.2.2
+typer[all]>=0.12.3
+rich>=13.7.1
+supervision>=0.18.0
+motmetrics>=1.4.0
+SoccerNet>=0.1.53
+
+[dev]
+mypy>=1.10.0
+black>=24.4.2
