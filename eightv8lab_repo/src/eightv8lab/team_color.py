@@ -9,6 +9,16 @@ import cv2
 import numpy as np
 import pandas as pd
 
+def _filter_person_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """Return rows corresponding to YOLO "person" detections (class id 0)."""
+
+    try:
+        cls_col = _resolve_column(df.columns, ("cls", "class", "class_id", "label"))
+    except KeyError:
+        return df
+    return df[df[cls_col].astype(int) == 0]
+
+
 try:  # pragma: no cover - optional dependency
     from sklearn.cluster import KMeans as _SKKMeans
 
@@ -242,8 +252,9 @@ def extract_track_descriptors(
         raise FileNotFoundError(tracks_csv)
 
     tracks_df = pd.read_csv(tracks_csv)
+    tracks_df = _filter_person_rows(tracks_df)
     if tracks_df.empty:
-        raise ValueError("Tracks CSV is empty.")
+        raise ValueError("Tracks CSV is empty after filtering for person detections.")
 
     frame_col = _resolve_column(tracks_df.columns, ("frame", "frame_idx"))
     track_col = _resolve_column(tracks_df.columns, ("track_id", "id"))
@@ -360,8 +371,9 @@ def write_team_columns(tracks_csv: Path, team_map_df: pd.DataFrame, out_csv: Pat
     """Merge team assignment into the tracks CSV and persist the result."""
 
     df = pd.read_csv(tracks_csv)
+    df = _filter_person_rows(df)
     if df.empty:
-        raise ValueError("Tracks CSV is empty, nothing to annotate.")
+        raise ValueError("Tracks CSV is empty after filtering for person detections.")
     track_col = _resolve_column(df.columns, ("track_id", "id"))
     merged = df.copy()
     merged["track_id"] = merged[track_col].astype(int)
@@ -385,8 +397,9 @@ def render_team_video(
         raise FileNotFoundError(video_in)
 
     df = pd.read_csv(tracks_csv)
+    df = _filter_person_rows(df)
     if df.empty:
-        raise ValueError("Tracks CSV is empty.")
+        raise ValueError("Tracks CSV is empty after filtering for person detections.")
 
     frame_col = _resolve_column(df.columns, ("frame", "frame_idx"))
     track_col = _resolve_column(df.columns, ("track_id", "id"))

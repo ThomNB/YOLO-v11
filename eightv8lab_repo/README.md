@@ -71,3 +71,17 @@ python3 -m pip install -e ./eightv8lab
 python3 -m eightv8lab.cli --help
 python3 -m eightv8lab.cli track --video data/8v8.mp4 --device mps --model yolo11n.pt --imgsz 1280
 ```
+
+
+.venv activate 
+"""
+
+
+source .venv/bin/activate
+unalias python 2>/dev/null
+unalias python3 2>/dev/null
+rehash 2>/dev/null || hash -r
+command -v python3
+python3 -V
+python3 -c 'import sys; print(sys.executable)'
+"""
