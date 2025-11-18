@@ -19,3 +19,10 @@ eightv8lab/data/
 eightv8lab/outputs/
 *.mp4
 *.mov
+
+dataset/*
+!dataset/**/            # allow folders so exceptions below work
+!dataset/**/*.yaml      # keep data.yaml etc.
+!dataset/**/*README*.txt
+!dataset/.gitkeep
+
